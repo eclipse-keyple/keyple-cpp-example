@@ -33,30 +33,37 @@ SET(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
 
 SET(CMAKE_LEGACY_CYGWIN_WIN32 0)
 SET(CMAKE_CXX_STANDARD 11)
+SET(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Compilers
 SET(CMAKE_C_COMPILER_WORKS 1)
 SET(CMAKE_CXX_COMPILER_WORKS 1)
 
-IF(NOT TOOLCHAIN_FILE)
-    MESSAGE(FATAL_ERROR "Toolchain file not specified")
+# Compiler warnings (compiler/OS selection itself is now handled by the
+# Conan profile in use).
+IF(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+    ADD_COMPILE_OPTIONS(-Wall -Wextra -Wdeprecated -Wno-overloaded-virtual -pedantic -pedantic-errors -Werror)
+ELSEIF(MSVC)
+    ADD_COMPILE_OPTIONS(/W4 /WX /EHsc)
 ENDIF()
 
 # Set common output directory
 SET(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-# Include deps
-INCLUDE("CMakeLists.txt.keyple-card-calypso")
-INCLUDE("CMakeLists.txt.keyple-card-generic")
-INCLUDE("CMakeLists.txt.keyple-common")
-INCLUDE("CMakeLists.txt.keyple-plugin")
-INCLUDE("CMakeLists.txt.keyple-plugin-stub")
-INCLUDE("CMakeLists.txt.keyple-plugin-pcsc")
-INCLUDE("CMakeLists.txt.keyple-service")
-INCLUDE("CMakeLists.txt.keyple-util")
-INCLUDE("CMakeLists.txt.keypop-card")
-INCLUDE("CMakeLists.txt.keypop-reader")
+# Dependencies are supplied by Conan (requires) via CMakeDeps
+FIND_PACKAGE(keyple-card-calypso-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-card-calypso-crypto-legacysam-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-card-generic-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-common-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keyple-plugin-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keyple-plugin-stub-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-plugin-pcsc-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-service-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-service-resource-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-util-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keypop-card-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-reader-cpp-api REQUIRED CONFIG)
 
 # Add projects
 ADD_SUBDIRECTORY(${CMAKE_CURRENT_SOURCE_DIR}/Example_Card_Calypso)
