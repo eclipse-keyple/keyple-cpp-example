@@ -17,12 +17,31 @@ Unlike the library repos, this is a plain application (nothing to package/publis
 ```bash
 # Resolve dependencies, then configure and build every use case executable
 conan build . --build=missing
-
-# Executables land under build/Release/bin/, e.g.:
-./build/Release/bin/UseCase1_BasicSelection
 ```
 
-For a Debug build, pass `-s build_type=Debug`; executables then land under `build/Debug/bin/`.
+Dependencies are shared libraries by default, so before running an executable you must load the run
+environment Conan generated for it (it puts the dependencies' `.so`/`.dll` on
+`LD_LIBRARY_PATH`/`PATH`) — otherwise it fails to start with a missing-library error:
+
+- Linux/macOS:
+  ```bash
+  source build/Release/generators/conanrun.sh
+  ./build/Release/bin/UseCase1_BasicSelection
+  ```
+- Windows (PowerShell):
+  ```powershell
+  & .\build\generators\conanrun.ps1
+  .\build\bin\Release\UseCase1_BasicSelection.exe
+  ```
+
+For a Debug build, pass `-s build_type=Debug`; replace `Release` with `Debug` in the paths above.
+
+Alternatively, build everything statically to get self-contained executables that need no run environment
+at all:
+
+```bash
+conan build . -o "*:shared=False" --build=missing
+```
 
 ### Conan profile
 
