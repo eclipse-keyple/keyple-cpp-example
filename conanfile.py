@@ -28,6 +28,7 @@ class KeypleCppExampleConan(ConanFile):
     def requirements(self):
         self.requires("keyple-card-calypso-cpp-lib/[~3.2.2]")
         self.requires("keyple-card-calypso-crypto-legacysam-cpp-lib/[~1.0.1]")
+        self.requires("keyple-card-calypso-crypto-pki-cpp-lib/[~0.2.4]")
         self.requires("keyple-card-generic-cpp-lib/[~4.0.0]")
         self.requires("keyple-common-cpp-api/[~2.0.2]")
         self.requires("keyple-plugin-cpp-api/[~2.3.2]")

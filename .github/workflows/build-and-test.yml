@@ -12,3 +12,5 @@ jobs:
     uses: eclipse-keyple/keyple-actions/.github/workflows/reusable-conan-build-and-test.yml@main # NOSONAR - Same organization, trusted source
     with:
       extra_linux_deps: 'libpcsclite-dev'
+      # Botan 3 (required by the PKI crypto extension) needs C++20
+      extra_conan_args: '-s botan/*:compiler.cppstd=20'

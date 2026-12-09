@@ -54,6 +54,7 @@ SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # Dependencies are supplied by Conan (requires) via CMakeDeps
 FIND_PACKAGE(keyple-card-calypso-cpp-lib REQUIRED CONFIG)
 FIND_PACKAGE(keyple-card-calypso-crypto-legacysam-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keyple-card-calypso-crypto-pki-cpp-lib REQUIRED CONFIG)
 FIND_PACKAGE(keyple-card-generic-cpp-lib REQUIRED CONFIG)
 FIND_PACKAGE(keyple-common-cpp-api REQUIRED CONFIG)
 FIND_PACKAGE(keyple-plugin-cpp-api REQUIRED CONFIG)
