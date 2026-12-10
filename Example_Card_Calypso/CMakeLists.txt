@@ -437,3 +437,23 @@ TARGET_LINK_LIBRARIES(
     Keyple::Card::Calypso
     Keyple::Card::Calypso::Crypto::LegacySam
 )
+
+SET(USECASE16 UseCase16_PkiModeSession)
+SET(USECASE16_PCSC ${USECASE16}_Pcsc)
+ADD_EXECUTABLE(
+
+    ${USECASE16_PCSC}
+
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main/common/ConfigurationUtil.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/main/${USECASE16}/Main_PkiModeSession_Pcsc.cpp
+)
+TARGET_LINK_LIBRARIES(
+
+    ${USECASE16_PCSC}
+
+    Keyple::Plugin::Pcsc
+    Keyple::Service
+    Keyple::Util
+    Keyple::Card::Calypso
+    Keyple::Card::Calypso::Crypto::Pki
+)
